@@ -1,0 +1,6 @@
+# Setting Up CP/M Plus on a SASI Disk
+MMS CP/M Plus uses a "magic sector" area on SASI disks to configure CP/M disks, partitions, and parameters. This area is located at SASI sector 0 and is (at most) 12 CP/M records long (1536 bytes total). This area contains SASI drive parameters, that describe the physical drive characteristics, as well as the MMS partition table and CP/M DPBs for each partition. This area also contains "preboot" code, to ascertain which partition is to be booted and then access the boot tracks of that partition. This "magic sector" must be created in order for MMS CP/M to use the SASI drive, however it is only setup once (since typically changing it would cause the loss of data on the disk). Each partition can be booted, and the boot images changed, without affecting the magic sector area.
+
+The best way to setup SASI disks is to use DEFSASI3.COM. This program guides you through creating the magic sector area, as well as performing basic functions to test and format the SASI controller and drives. In addition, it will create a compatible (minimal) CP/M Plus module for use with the drive configuration. Once all these operations have been performed, then boot images may be created and written to the partitions.
+
+TODO: Steps...
