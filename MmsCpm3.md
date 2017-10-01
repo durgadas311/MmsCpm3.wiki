@@ -4,3 +4,7 @@ MMS CP/M Plus was created to run on Heath/Zenith 89/90 Computers along with MMS 
 MMS carried forward their module BIOS implementation from CP/M 2.2, enhancing it to use standard relocation files (Microsoft REL format), as produced by DRI RMAC. This eliminated the cumbersome process of generating relocation bitmaps that plagued the CP/M 2.2 implementation.
 
 Also following the MMS tradition, the highly-variable system configuration could be altered and interrogated and runtime. And enhanced tools were created to configure the boot images. SETUP is used to configure the BNKBIOS3.SPR image prior to system generation. MODE and DRIVES allow viewing and changing certain settings at runtime. And DEFSASI3 provides an all-in-one configuration and initialization of SASI drives. COPYSYS allows some changes to boot configuration, along with performing the writing of images to the boot tracks of a disk (similar to the CP/M 2.2 SYSGEN).
+
+This repository contains some extensions of MMS CP/M Plus for new hardware. It generally should support running on an H8, and provides support for some of the hardware created by Norberto Collado at <http://koyado.com/>.
+
+It also provides extensions for CP/NET, which was never provided by DRI on CP/M 3.
