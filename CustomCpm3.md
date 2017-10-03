@@ -8,7 +8,7 @@ Building a custom BIOS requires, at a minimum, the REL files for the modules and
 - GETDP.REL
 - SCB.REL
 
-A working BIOS requires at least a console driver and a disk driver. For standard hardware, the module CHRIO3.REL will suffice. This supports the standard console serial port (INS8250 UART chip) and also the normal three add-on serial ports (also INS8250-based). Disk modules currently include:
+A working BIOS requires at least a console driver and a disk driver. For standard hardware, the module CHRIO3.REL will suffice. This supports the standard console serial port (INS8250 UART chip) and also the normal three add-on serial ports (also INS8250-based). Disk driver modules currently include:
 - M316'3.REL
 - M320'3.REL
 - Z37'3.REL
@@ -28,9 +28,10 @@ The complete BIOS resides in a file (typically) named BNKBIOS3.SPR. This file ac
 * One RTC module must be present.
   - NORTC.REL
   - RTC72421.REL
+* The GETDP.REL module to provide disk media modes and parameters.
 * The SCB.REL module must be last.
 
-LINK-80 options B and OS are required. As an example, to build the BIOS for a standard system with Z37 controller and MMS 77318 memory, use:
+LINK-80 options B and OS are also required. As an example, to build the BIOS for a standard system with Z37 controller and MMS 77318 memory, use:
 
     `LINK BNKBIOS3=MBIOS3,CHRIO3,Z37'3,END,LPTBL,NORTC,MEM318,GETDP,SCB[B,OS]`
 
