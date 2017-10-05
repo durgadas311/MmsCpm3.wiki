@@ -4,7 +4,7 @@ Since MP/M servers are rare in modern times, there is JAVA software available to
 
 Here we see an H89 connect to a PC via a USB cable, attached to the FT245R on the H89-USB-SERIAL card. The H89 is running the NDOS3 extension to CP/M 3. The PC is running the CpnetSerialServer JAVA application on the associated USB TTY device.
 
-CPnetSerialServer is configured with server 00 to be a local directory containing (at least) one subdirectory named "m". It is also configured with list device 0 set to the Diablo630-to-PostScript emulator, queuing output to a printer. Additional servers could be configured over sockets to similar applications on other PCs.
+CpnetSerialServer is configured with server 00 to be a local directory containing (at least) one subdirectory (in this example, named "m"). It is also configured with list device 0 set to the Diablo630-to-PostScript emulator, queuing output to a printer. Additional servers could be configured over sockets to similar applications on other PCs.
 
 On the H89, the command `NETWORK P:=M:` will assign the subdirectory "m" on the PC to be drive P: on the H89. At that point, drive P: may be used just like any local drive on the H89 (with a few limitations). Not only may files be copied between the PC and the H89, but this drive may be used as a work disk or temporary drive. It potentially could be used as the system drive, although booting is not currently supported. From the PC, files in CP/NET subdirectories will appear with lower-case names. The contents of the files will be exactly as written by CP/M, though. Also, CP/NET modifies "$$$" strings in filenames for use on the server. If files are added to these subdirectories from the PC, they should be lower case but otherwise adhere to CP/M filename conventions, including the 8+3 file name and type format. Also, the contents of the files should match CP/M expectations, specifically line endings of text files should be CR+LF. The Ctrl-Z EOF character is not needed, though.
 
@@ -22,4 +22,16 @@ Device status:
   Drive P: = Drive M: on Network Server ID = 00H
   List Device = List #0 on Network Server ID = 00H
 A>
+```
+
+A configuration file for this example on the server would be:
+```
+cpnet_tty=/dev/ttyUSB0
+cpnet_cid=02
+cpnet_server00 = HostFileBdos /home/drmiller/HostFileBdos P
+#cpnet_server01 = Socket localhost 31103
+
+hostfilebdos00_lst0 = Diablo630Stream file=out00-0.ps
+#diablo630_nogui = true
+#diablo630_jobend = save
 ```
