@@ -14,7 +14,7 @@ The BIOS uses the following memory structures and buffers.
 
 If a system supports inter-bank moves (such as done by MEM512K), then the data and directory buffers could be moved to any other bank. Currently, this requires modifying MBIOS3 (in the future this should be handled by the MEMxxx modules).
 
-HASH buffers are currently dynamically allocated at SELDSK time. However, the allocation uses a fixed size which is 1/16 of the bank size (0100h to Common Page). This could be expanded to allow more flexibility and efficiency. This could even be extended to more banks, if available (according to @nbnk). This requires a flexible hash allocation function, called during SELDSK.
+HASH buffers are currently dynamically allocated at SELDSK time. However, the allocation uses a fixed size which is 1/16 of the bank size (0100h to Common Page). This could be expanded to allow more flexibility and efficiency. This could even be extended to more banks, if available (according to @nbnk). This requires a flexible hash allocation function, called during SELDSK. **NOTE:** This further limits the directory size for SASI partitions.
 
 The ALV and CSV buffers, especially for SASI disks, could be dynamically allocated at SELDSK time also. This allocation must use Bank 0 (or common memory) as it's heap. This requires knowing the end of the CCP storage area and the beginning of the BDOS.
 
