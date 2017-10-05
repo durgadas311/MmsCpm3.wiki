@@ -9,3 +9,17 @@ CPnetSerialServer is configured with server 00 to be a local directory containin
 On the H89, the command `NETWORK P:=M:` will assign the subdirectory "m" on the PC to be drive P: on the H89. At that point, drive P: may be used just like any local drive on the H89 (with a few limitations). Not only may files be copied between the PC and the H89, but this drive may be used as a work disk or temporary drive. It potentially could be used as the system drive, although booting is not currently supported. From the PC, files in CP/NET subdirectories will appear with lower-case names. The contents of the files will be exactly as written by CP/M, though. Also, CP/NET modifies "$$$" strings in filenames for use on the server. If files are added to these subdirectories from the PC, they should be lower case but otherwise adhere to CP/M filename conventions, including the 8+3 file name and type format. Also, the contents of the files should match CP/M expectations, specifically line endings of text files should be CR+LF. The Ctrl-Z EOF character is not needed, though.
 
 In addition, the command `NETWORK LST:=0` could be used to redirect LST: output to printer 0 on server 00. In this example, the server has it's List 0 device attached to the Diablo 630 emulation that produces post-script output. This component can be setup to submit the postscript to a real printer whenever an "end of job" is received. The H89 may use the ENDLIST command to manually trigger end-of-job, if the application does not do that automatically.
+
+Devices not assigned to networked servers are handled normally on the local machine. Networked devices may be unassigned by using commands like `LOCAL P:`. The command `CPNETSTS` or `NETSTAT` will show current assignments:
+```
+A>netstat
+
+CP/NET Status
+=============
+Requester ID = 02H
+Network Status Byte = 10H
+Device status:
+  Drive P: = Drive M: on Network Server ID = 00H
+  List Device = List #0 on Network Server ID = 00H
+A>
+```
