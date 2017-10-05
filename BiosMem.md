@@ -8,7 +8,7 @@ The BIOS uses the following memory structures and buffers.
   - MMS 77316 8" Floppy disks allow a maximum of 608 allocation blocks and 256 directory entries.
   - MMS 77316 and Z37 5.25" Floppies allow a maximum of 400 allocation blocks and 256 directory entries.
   - Z17 5.25" Floppies allow a maximum of 188 allocation blocks and 64 directory entries.
-  - SASI Partitions are allowed a maximum of 2048 allocation blocks and 1024 directory entries.
+  - SASI Partitions are allowed a maximum of 2048 allocation blocks and 1024 directory entries. This limits a SASI partition size to 32M (using 16K allocation blocks).
 - HASH buffers are assigned from bank 2 by dividing the bank into 16 equal sized buffers.
   - This limits all disks, regardless of actual media/driver limitations, to 892 directory entries for MMS 77318 systems (56K banks) and to 764 directory entries for 48K-bank-size systems.
 
