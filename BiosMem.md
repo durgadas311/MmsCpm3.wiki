@@ -21,6 +21,6 @@ The ALV and CSV buffers, especially for SASI disks, could be dynamically allocat
 
 Both dynamic allocation schemes require sensible handling of "out of memory" conditions. Hashing can be turned off, but CSV and ALV are required. Theoretically, the disk could be made R/O if no CSV existed (and DPB modified), but if no ALV can be allocated then the disk must be disabled (true?).
 
-One significant restriction SASI partitions is the number directory entries. Only removable disks are affected by the CSV limitation. Relaxing the ALV limitations means that smaller block sizes could be used (yielding less wasted space), or larger partitions allowed. The Z67-IDE+ presents 128M "SASI" disks, which currently require at least 4 partitions at 16K block size.
+One significant restriction on SASI partitions is the number directory entries. Only removable disks are affected by the CSV limitation. Relaxing the ALV limitations means that smaller block sizes could be used (yielding less wasted space), or larger partitions allowed. The Z67-IDE+ presents 128M "SASI" disks, which currently require at least 4 partitions at 16K block size.
 
 DEFSASI3 enforces these limits, but the directory size for non-removable disks is a soft limit (warning but not a restriction). The ALV limitation of 2048 blocks is a hard limit. When these limits become relaxed, DEFSASI3 will need to be recompiled with new values. It might be a good idea to try and abstract these limits such that a recompile is not necessary to change them - and even make them adapt dynamically to the system being used.
