@@ -11,4 +11,4 @@ Yet another method of getting started is to use CP/NET. However, that requires a
 
 Some modern hardware, such as Norberto's [[Z67 IDE+|http://koyado.com/Heathkit/Z67-IDE-plus.html]], allows initialization of a CP/M disk image from a host (modern) computer. For these cases, it may be possible to obtain a pre-built SASI disk image and initialize a partition with it directly. A few such images are stored here.
 
-It is also possible to use a virtual H89 to create disk images that can be transferred to legacy media (or things like the Z67-IDE+). The images stored here were create that way.
+It is also possible to use a virtual H89 to create disk images that can be transferred to legacy media (or things like the Z67-IDE+). The images stored here were created that way.
