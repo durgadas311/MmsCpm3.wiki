@@ -33,5 +33,5 @@ cpnet_server00 = HostFileBdos /home/drmiller/HostFileBdos P
 
 hostfilebdos00_lst0 = Diablo630Stream file=out00-0.ps
 #diablo630_nogui = true
-#diablo630_jobend = save
+diablo630_jobend = queue lpr -P printer1 %f
 ```
