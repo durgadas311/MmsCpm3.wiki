@@ -6,7 +6,7 @@ The loader consists of a bootstrap module for the desired disk, the CP/M 3 loade
 LINK LDRxxx=CPM3LDR,LDRxxx,LDRBxxx[OC,NR]
 ```
 
-CPM3.SYS is the complete CP/M 3 system image, created by GENCPM.COM. See [[Customizing MMS CP/M Plus|CustomCpm3]] for more detail on creating this iamge.
+CPM3.SYS is the complete CP/M 3 system image, created by GENCPM.COM. See [[Customizing MMS CP/M Plus|CustomCpm3]] for more detail on creating this image.
 
 CCP.COM is the Console Command Processor (command shell) distributed by DRI (or the modified version provided here).
 
