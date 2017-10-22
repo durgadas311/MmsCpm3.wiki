@@ -1,5 +1,16 @@
 # Getting CP/M Plus Running The First Time
-Normally, an existing CP/M 2.2 system is required in order to create a bootable image for CP/M 3. This is typically done on floppy disk initially, and then transferred to a hard disk. COPYSYS.COM, which will run on both CP/M 2.2 and CP/M 3, is used to write the boot image to the boot tracks of a floppy. Then, CCP.COM and the actual CP/M 3 image (CPM3.SYS) are copied to the floppy. This is the minimum content required to boot, although such a system is very limited. Depending on the number and model of floppy drives available, such a system may be inconvenient to run as well.
+A minimal CP/M 3 system disk contains the loader (on boot tracks), system image CPM3.SYS, and CCP.COM (the command shell).
+
+The loader consists of a bootstrap module for the desired disk, the CP/M 3 loader program and (simplified) CP/M 2.2 BDOS and MMS BIOS, and a simplified MMS disk driver module. The The CP/M 3 loader (et al.) is provided in the file CPM3LDR.REL. Bootstrap modules are LDRBxxx.REL, where "xxx" indicates the type of disk. Note that there is a separate bootstrap module for 5.25" MMS 77316 disks vs. 8". Loader disk driver modules are LDRxxx.REL. The complete loader image is typically created by:
+```
+LINK LDRxxx=CPM3LDR,LDRxxx,LDRBxxx[OC,NR]
+```
+
+CPM3.SYS is the complete CP/M 3 system image, created by GENCPM.COM. See [[Customizing MMS CP/M Plus|CustomCpm3]] for more detail on creating this iamge.
+
+CCP.COM is the Console Command Processor (command shell) distributed by DRI (or the modified version provided here).
+
+Normally, an existing CP/M 2.2 system is required in order to create a bootable image for CP/M 3. This is typically done on floppy disk initially, and then transferred to a hard disk. COPYSYS.COM, which will run on both CP/M 2.2 and CP/M 3, is used to copy the boot loader image from a file or existing boot disk to the boot tracks of the target disk. Then, CCP.COM and CPM3.SYS are copied to the floppy. This is the minimum content required to boot, although such a system is very limited. Depending on the number and model of floppy drives available, such a system may be inconvenient to run as well.
 
 While some pre-built system images exist for certain configurations, your system will almost certainly require customization. Getting a minimal system running first is usually necessary, as many of the configuration utilities require CP/M 3.
 
