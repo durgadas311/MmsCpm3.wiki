@@ -32,9 +32,9 @@ The complete BIOS resides in a file (typically) named BNKBIOS3.SPR. This file ac
 * The SCB.REL module must be last.
 
 LINK-80 options B and OS are also required. As an example, to build the BIOS for a standard system with Z37 controller and MMS 77318 memory, use:
-
-    `LINK BNKBIOS3=MBIOS3,CHRIO3,Z37'3,END,LPTBL,NORTC,MEM318,GETDP,SCB[B,OS]`
-
+```
+LINK BNKBIOS3=MBIOS3,CHRIO3,Z37'3,END,LPTBL,NORTC,MEM318,GETDP,SCB[B,OS]
+```
 Note that LPTBL.REL is typically an empty drive table. This means that the above BNKBIOS3.SPR file is not actually usable since the system will be unable to operate without any disk drives. The file LPTBL.ASM could be modified to pre-define the drive table, and then LPTBL.REL re-generated. Or else SETUP.COM can be used after linking to setup the drive table. Note that, although SETUP will display a viable drive table initially, that table is not saved in BNKBIOS3.SPR unless you hit the update key.
 
 Once BNKBIOS3.SPR is created and configured, it must be combined with the BDOS components to form the system image CPM3.SYS. This is done using GENCPM.COM. GENCPM is a standard (unmodified) DRI utility. It operates with a file GENCPM.DAT (which is created if necessary) to setup your system. With MMS CP/M Plus, none of the buffer management is relegated to GENCPM, so most questions are simply user preferences. However, it is vital that the banked memory settings be correct. Different memory expansions use a different common memory base page. The normal configuration for MMS 77318 is base page E0. All other memory expansions, at present time, use base page C0.
