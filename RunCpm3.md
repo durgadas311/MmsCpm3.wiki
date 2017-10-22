@@ -18,6 +18,6 @@ An archived image of an original MMS CP/M Plus distribution exists at <http://se
 
 Another method of getting started is to use a serial port file transfer utility to copy the necessary files onto a CP/M 2.2 system and then build and initialize a bootable floppy. Another method of accessing the files is to use CP/NET. However, that requires an operational CP/NET configuration running on CP/M 2.2.
 
-Some modern hardware, such as Norberto's [[Z67 IDE+|http://koyado.com/Heathkit/Z67-IDE-plus.html]], allows initialization of a CP/M disk image from a host (modern) computer. For these cases, it may be possible to obtain a pre-built SASI disk image and initialize a partition with it directly. A few such images are stored here.  **TODO: Instruction to initialize a partition**
+Some modern hardware, such as Norberto's [[Z67 IDE+|http://koyado.com/Heathkit/Z67-IDE-plus.html]], allows initialization of a CP/M disk image from a host (modern) computer. For these cases, it may be possible to obtain a pre-built SASI disk image and initialize a partition with it directly. A few such images are stored here.  **TODO: Instructions to initialize a Z67-IDE partition**
 
 It is also possible to use a virtual H89 to create disk images that can be transferred to legacy media (or things like the Z67-IDE+). The images stored here were created that way.
