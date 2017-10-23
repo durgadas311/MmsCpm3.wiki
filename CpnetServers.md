@@ -35,3 +35,5 @@ hostfilebdos00_lst0 = Diablo630Stream file=out00-0.ps
 #diablo630_nogui = true
 diablo630_jobend = queue lpr -P printer1 %f
 ```
+
+Note that "CpnetSerialServer" is actually an extension on the CP/NET Client (Requester) and maps the client to all known servers (00-FE) using HostFileBdos and Socket servers. In contrast, "CpnetSocketServer" is a single server with a single HostFileBdos instance.
