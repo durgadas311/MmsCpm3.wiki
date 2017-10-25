@@ -36,8 +36,10 @@ hostfilebdos00_lst0 = Diablo630Stream file=out00-0.ps
 diablo630_jobend = queue lpr -P printer1 %f
 ```
 
-Note that "CpnetSerialServer" is actually an extension on the CP/NET Client (Requester) and maps the client to all known servers (00-FE) using HostFileBdos and Socket servers. In contrast, "CpnetSocketServer" is a single server with a single HostFileBdos instance.
+Note that "CpnetSerialServer" is actually an extension of the CP/NET Client (Requester) and maps the client node to all known nodes (00-FE) using HostFileBdos and Socket instances. In contrast, "CpnetSocketServer" is a single server node with a single HostFileBdos instance.
 
-CP/NET defines a client-server, strictly request-response, protocol. However, it allows for extensions that could permit client-client communication if both sides agree on a protocol. CpnetSerialServer does not currently support defining client-client connections. The MMS 77422 "MagNet" network does supply each node with a "map" of the network, which identifies each node's current mode of operation (CP/NET, MP/M, etc.) and could be used to locate peer clients - as well as services. Demo apps were created for the West Coast Computer Fair to showcase this ability.
+CP/NET defines a strictly client-server, request-response, protocol. However, it allows for extensions that could permit client-client communication if both sides agree on a protocol. CpnetSerialServer does not currently support defining client-client connections. In addition, clients would need to accept unsolicited messages, which complicates the CP/NET implementation.
+
+The MMS 77422 "MagNet" network does supply each node with a "map" of the network, which identifies each node's current mode of operation (CP/NET, MP/M, etc.) and could be used to locate peer clients - as well as services. Demo apps were created for the West Coast Computer Fair to showcase this ability.
 
 DRI created a MAIL.COM application, a pre-cursor to modern e-mail, that delivers mail to servers where the other clients must check for it. This still uses a strict client-server request-response protocol (in fact, the mail is simply accessed as files on servers). This actually closely mirrors modern e-mail, as our modern e-mail clients/apps must still contact a server someplace in order to pick up our mail (e.g. your smartphone does not receive e-mail, it contacts gmail.com (etc.) periodically and checks for new mail).
