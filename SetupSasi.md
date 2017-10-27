@@ -3,4 +3,6 @@ MMS CP/M Plus uses a "magic sector" area on SASI disks to configure CP/M disks, 
 
 The best way to setup SASI disks is to use DEFSASI3.COM. This program guides you through creating the magic sector area, as well as performing basic functions to test and format the SASI controller and drives. In addition, it will create a compatible (minimal) CP/M Plus module for use with the drive configuration. Once all these operations have been performed, then boot images may be created and written to the partitions.
 
+NOTE: There is a problem with DEFASASI3 when used on multiple LUNs and very large disks, such as the Z67IDE+ 128M drives. When DEFSASI3 builds the initial partition table, it consumes all 9 partitions before completing the first LUN, and there does not appear to be any way to create partitions for the other LUN. Still working on how to get past that.
+
 TODO: Steps...
