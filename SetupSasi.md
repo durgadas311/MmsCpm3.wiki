@@ -3,7 +3,7 @@ MMS CP/M Plus uses a "magic sector" area on SASI disks to configure CP/M disks, 
 
 The best way to setup SASI disks is to use DEFSASI3.COM. This program guides you through creating the magic sector area, as well as performing basic functions to test and format the SASI controller and drives. In addition, it will create a compatible (minimal) CP/M Plus module for use with the drive configuration. Once all these operations have been performed, then boot images may be created and written to the partitions.
 
-### Notes for Z67-IDE ###
+## Notes for Z67-IDE ##
 There is a problem with DEFASASI3 when used on multiple LUNs and very large disks, such as the Z67-IDE 128M drives. When DEFSASI3 builds the initial partition table, it consumes all 9 partitions before completing the first LUN, and does not create any partitions for other LUNs. There does not appear to be any way to create partitions for the other LUN(s). Using "+" to add a partition always uses the currently selected LUN. Still working on how to get past that.
 
 DEFSASI3 has hard-coded the maximum LUN for XEBEC vs. "other" controllers, but the KOYADO Z67-IDE has the same limit as XEBEC but will be recognized as "other". It is up to the user to avoid adding more than 2 LUNs to the Z67-IDE, in fact this controller should always have exactly 2 LUNs.
