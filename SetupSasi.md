@@ -5,4 +5,6 @@ The best way to setup SASI disks is to use DEFSASI3.COM. This program guides you
 
 NOTE: There is a problem with DEFASASI3 when used on multiple LUNs and very large disks, such as the Z67IDE+ 128M drives. When DEFSASI3 builds the initial partition table, it consumes all 9 partitions before completing the first LUN, and there does not appear to be any way to create partitions for the other LUN. Still working on how to get past that.
 
+Also, DEFSASI3 has hard-coded that maximum LUN for XEBEC vs. "other" controllers, but the KOYADO Z67-IDE has the same limit as XEBEC but will be recognized as "other". It is up to the user to avoid adding more than 2 LUNs to the Z67-IDE, in fact this controller should always have exactly 2 LUNs.
+
 TODO: Steps...
